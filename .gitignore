@@ -1,4 +1,7 @@
-.env,
-myenv/
-.env
+venv/
 __pycache__/
+*.pyc
+.env
+uploads/*
+!uploads/.gitkeep
+.pytest_cache/
