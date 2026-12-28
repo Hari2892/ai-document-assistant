@@ -1,41 +1,37 @@
-
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, URL
 from sqlalchemy.orm import sessionmaker, DeclarativeBase
 
 from app.core.config import settings
 
 
-DATABASE_URL = (
-    f"mysql+pymysql://{settings.DATABASE_USER}:"
-    f"{settings.DATABASE_PASSWORD}@"
-    f"{settings.DATABASE_HOST}:"
-    f"{settings.DATABASE_PORT}/"
-    f"{settings.DATABASE_NAME}"
-    "?charset=utf8mb4"
-)
-
-
-engine = create_engine(
-    DATABASE_URL,
-    pool_pre_ping=True,
-    echo=True
-)
-
-
-SessionLocal = sessionmaker(
-    bind=engine,
-    autoflush=False,
-    autocommit=False
-)
-
-
-class Base(DeclarativeBase):
+class Base(DeclarativeBase): # Modern SQLAlchemy 2.x model declaration.
     pass
 
 
-def get_db():
-    db = SessionLocal()
+database_url = URL.create(
+    drivername="mysql+pymysql",
+    username=settings.DATABASE_USER,
+    password=settings.DATABASE_PASSWORD,
+    host=settings.DATABASE_HOST,
+    port=settings.DATABASE_PORT,
+    database=settings.DATABASE_NAME,
+)
 
+engine = create_engine(
+    database_url,
+    pool_pre_ping=True, # Helps detect stale database connections.
+    echo=False
+)
+
+SessionLocal = sessionmaker(
+    autocommit=False,
+    autoflush=False,
+    bind=engine
+)
+
+
+def get_db(): # Reusable database session dependency for FastAPI endpoints.
+    db = SessionLocal()
     try:
         yield db
     finally:
