@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 from app.database.connection import get_db
 from app.schemas.document import DocumentResponse
 from app.services.document_service import upload_document
+from app.services.pdf_service import extract_pdf_text
 
 
 router = APIRouter(
@@ -22,3 +23,10 @@ async def upload_pdf(
     db: Session = Depends(get_db)
 ):
     return await upload_document(file, db)
+
+@router.post("/{document_id}/extract")
+def extract_document(
+    document_id: int,
+    db: Session = Depends(get_db)
+):
+    return extract_pdf_text(document_id, db)

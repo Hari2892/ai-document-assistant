@@ -1,5 +1,5 @@
 from app.database.connection import Base, engine
-from app.models import Document
+from app.models import Document, DocumentPage
 
 
 def create_tables():
