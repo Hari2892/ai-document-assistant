@@ -19,7 +19,7 @@ database_url = URL.create(
 
 engine = create_engine(
     database_url,
-    pool_pre_ping=True, # Helps detect stale database connections.
+    pool_pre_ping=True, # Helps detect stale database connection.
     echo=False
 )
 
